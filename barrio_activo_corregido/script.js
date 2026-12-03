@@ -1,4 +1,4 @@
-const seed=[
+const seed=[ 
 {id:1,person:"Equipo Los Pinos",contact:"Marco Rojas",phone:"",facility:"Cancha de fútbol de salón 1",date:"2026-12-04",start:"18:00",end:"19:00",receipt:"CMP-104",paymentStatus:"Verificado",status:"Confirmada",notes:"",code:"BA-001",entryAt:"",exitAt:""},
 {id:2,person:"Escuela Deportiva Central",contact:"Ana Flores",phone:"",facility:"Cancha múltiple",date:"2026-12-04",start:"15:00",end:"16:00",receipt:"",paymentStatus:"Pendiente",status:"Pendiente",notes:"Verificar comprobante",code:"BA-002",entryAt:"",exitAt:""},
 {id:3,person:"Asociación Vida Activa",contact:"Lucía Pérez",phone:"",facility:"Salón de actividades físicas",date:"2026-12-05",start:"09:00",end:"10:00",receipt:"CMP-105",paymentStatus:"Verificado",status:"En uso",notes:"",code:"BA-003",entryAt:"09:08",exitAt:""},
