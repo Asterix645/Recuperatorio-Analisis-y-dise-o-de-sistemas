@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b3b">
+  <title>Barrio Activo | Gestión deportiva</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-go="dashboard">
+      <span class="brand-mark">BA</span><span><strong>Barrio Activo</strong><small>Administración deportiva</small></span>
+    </a>
+    <div class="nav-label">GENERAL</div>
+    <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span>Panel principal</button>
+    <button class="nav-link" data-view="reservations"><span class="nav-icon">▤</span>Reservas</button>
+    <button class="nav-link" data-view="upcoming"><span class="nav-icon">◷</span>Reservas pendientes</button>
+    <button class="nav-link" data-view="new"><span class="nav-icon">＋</span>Nueva solicitud</button>
+    <div class="nav-label nav-spaced">OPERACIONES</div>
+    <button class="nav-link" data-view="payments"><span class="nav-icon">＄</span>Pagos</button>
+    <button class="nav-link" data-view="usage"><span class="nav-icon">◷</span>Control de uso</button>
+    <button class="nav-link" data-view="notices"><span class="nav-icon">⚑</span>Mantenimiento</button>
+    <div class="sidebar-bottom">
+      <div class="avatar">AD</div><div><strong>Administración</strong><small>Personal autorizado</small></div><span class="online-dot"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">COMPLEJO DEPORTIVO MUNICIPAL</span><h1 id="page-title">Panel principal</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">AD</div></div>
+    </header>
+
+    <section class="view active" id="dashboard">
+      <div class="welcome">
+        <div><span class="eyebrow">RESUMEN GENERAL</span><h2>Control de operaciones</h2><p>Supervisa las reservas y el estado de las instalaciones.</p></div>
+        <button class="primary" data-go="new">＋ Nueva solicitud</button>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Reservas registradas</span><span class="stat-icon">▤</span></div><strong id="stat-total">0</strong><small>Total de solicitudes</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pendientes</span><span class="stat-icon amber">◷</span></div><strong id="stat-pending">0</strong><small>Requieren revisión</small></article>
+        <article class="stat-card"><div class="stat-top"><span>En uso</span><span class="stat-icon blue">▶</span></div><strong id="stat-active">0</strong><small>Ingreso registrado</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pagos por verificar</span><span class="stat-icon purple">$</span></div><strong id="stat-payments">0</strong><small>Comprobantes pendientes</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Reservas recientes</h3><p>Actividad registrada en el sistema</p></div><button class="text-button" data-go="reservations">Ver todas →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>SOLICITANTE</th><th>INSTALACIÓN</th><th>FECHA</th><th>ESTADO</th></tr></thead><tbody id="recent-table"></tbody></table></div>
+        </div>
+        <div class="panel occupancy-panel">
+          <div class="panel-heading"><div><h3>Instalaciones</h3><p>Distribución de reservas registradas</p></div></div>
+          <div id="facility-summary" class="facility-summary"></div>
+          <div class="legend"><span><i></i>Reservas registradas</span><span class="muted-legend">Datos de demostración</span></div>
+        </div>
+      </div>
+      <div class="notice info"><span class="notice-symbol">i</span><div><strong>Control de reservas</strong><p>Una solicitud pendiente no representa una reserva confirmada ni un servicio utilizado. Verifica autorización, pago e ingreso antes de elaborar reportes.</p></div></div>
+    </section>
+
+    <section class="view" id="reservations">
+      <div class="section-intro"><div><span class="eyebrow">OPERACIONES</span><h2>Gestión de reservas</h2><p>Consulta, filtra y administra las solicitudes recibidas.</p></div><button class="primary" data-go="new">＋ Registrar reserva</button></div>
+      <div class="filters"><input id="search-reservations" type="search" placeholder="⌕  Buscar por grupo o instalación..."><select id="filter-status"><option value="">Todos los estados</option><option>Pendiente</option><option>Confirmada</option><option>En uso</option><option>Finalizada</option><option>Cancelada</option></select><input id="filter-date" type="date" aria-label="Filtrar por fecha"></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>SOLICITANTE / GRUPO</th><th>INSTALACIÓN</th><th>FECHA Y HORARIO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="all-table"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="upcoming">
+      <div class="section-intro"><div><span class="eyebrow">AGENDA FUTURA</span><h2>Reservas pendientes</h2><p>Reservas autorizadas cuya fecha todavía no ha llegado. Las solicitudes sin autorizar siguen en Gestión de reservas.</p></div></div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Próximas reservas confirmadas</h3><p>Se actualizan según la fecha y hora del dispositivo.</p></div><span class="count-pill" id="upcoming-count">0 reservas</span></div>
+        <div class="table-wrap"><table><thead><tr><th>EQUIPO / SOLICITANTE</th><th>INSTALACIÓN</th><th>FECHA</th><th>HORARIO</th><th>PAGO</th><th>ESTADO</th></tr></thead><tbody id="upcoming-table"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="new">
+      <div class="section-intro"><div><span class="eyebrow">REGISTRO</span><h2>Nueva solicitud</h2><p>Completa la información para registrar una solicitud de reserva.</p></div></div>
+      <form id="reservation-form" class="panel form-panel">
+        <div class="form-section-title"><span>01</span><div><strong>Datos del solicitante</strong><small>Identificación del equipo o persona responsable</small></div></div>
+        <div class="form-grid">
+          <label>Nombre del solicitante o grupo <b class="required">*</b><input name="person" required placeholder="Ej. Equipo Los Pinos"></label>
+          <label>Persona de contacto <b class="required">*</b><input name="contact" required placeholder="Nombre del entrenador o representante"></label>
+          <label>Teléfono de contacto<input name="phone" inputmode="tel" placeholder="Ej. 7XXXXXXX"></label>
+          <label>Tipo de solicitud<select name="kind"><option>Ocasional</option><option>Recurrente</option></select></label>
+        </div>
+        <div class="form-section-title"><span>02</span><div><strong>Datos de la reserva</strong><small>Instalación, fecha y horario solicitado</small></div></div>
+        <div class="form-grid">
+          <label>Instalación <b class="required">*</b><select name="facility" required><option value="">Seleccionar instalación</option><option>Cancha de fútbol de salón 1</option><option>Cancha de fútbol de salón 2</option><option>Cancha múltiple</option><option>Salón de actividades físicas</option></select></label>
+          <label>Fecha de uso <b class="required">*</b><input name="date" type="date" required></label>
+          <label>Hora de inicio <b class="required">*</b><input name="start" type="time" required></label>
+          <label>Hora de finalización <b class="required">*</b><input name="end" type="time" required></label>
+        </div>
+        <div class="form-section-title"><span>03</span><div><strong>Información de pago</strong><small>El registro del comprobante no sustituye su verificación en caja</small></div></div>
+        <div class="form-grid">
+          <label>Número de comprobante<input name="receipt" placeholder="Ej. CMP-001"></label>
+          <label>Importe pagado (Bs)<input name="amount" type="number" min="0" step="0.50" placeholder="Ej. 80"></label>
+          <label>Estado del pago<select name="paymentStatus"><option value="Pendiente">Pendiente de verificación</option><option value="Verificado">Verificado</option><option value="No presentado">No presentado</option></select></label>
+        </div>
+        <label class="full">Observaciones<textarea name="notes" rows="3" placeholder="Indica si el comprobante cubre varias fechas u otra información relevante."></textarea></label>
+        <div class="form-actions"><button type="reset" class="secondary">Limpiar formulario</button><button type="submit" class="primary">Guardar solicitud</button></div>
+        <p class="form-hint"><b>Importante:</b> la solicitud se registrará como pendiente. La administradora debe comprobar disponibilidad y pago antes de autorizarla.</p>
+      </form>
+    </section>
+
+    <section class="view" id="payments">
+      <div class="section-intro"><div><span class="eyebrow">ADMINISTRACIÓN</span><h2>Control de pagos</h2><p>Revisa comprobantes, registra importes y controla qué pagos faltan verificar.</p></div></div>
+      <div class="payment-stats">
+        <article class="stat-card"><div class="stat-top"><span>Por verificar</span><span class="stat-icon amber">$</span></div><strong id="pay-pending">0</strong><small>Pagos pendientes de revisión</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Verificados</span><span class="stat-icon">✓</span></div><strong id="pay-verified">0</strong><small>Comprobantes revisados</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Sin comprobante</span><span class="stat-icon purple">!</span></div><strong id="pay-missing">0</strong><small>Solicitudes sin respaldo</small></article>
+      </div>
+      <div class="panel">
+        <div class="payment-toolbar">
+          <input id="payment-search" type="search" placeholder="Buscar por equipo, código o comprobante">
+          <select id="payment-filter"><option value="">Todos los estados</option><option value="Pendiente">Pendiente</option><option value="Verificado">Verificado</option><option value="No presentado">No presentado</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>EQUIPO / SOLICITANTE</th><th>RESERVA</th><th>COMPROBANTE</th><th>IMPORTE (Bs)</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="payments-table"></tbody></table></div>
+      </div>
+      <div class="notice info"><span class="notice-symbol">i</span><div><strong>Verificación manual</strong><p>El prototipo no se conecta con caja municipal. La administradora debe contrastar el comprobante original, el importe y las fechas que cubre. El estado verificado es una constancia manual, no una confirmación bancaria.</p></div></div>
+    </section>
+
+    <section class="view" id="usage">
+      <div class="section-intro"><div><span class="eyebrow">OPERACIONES</span><h2>Control de uso</h2><p>Registra la hora real de ingreso y salida de cada grupo.</p></div></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Reservas autorizadas</h3><p>El registro de uso permite distinguir una reserva de un servicio efectivamente prestado.</p></div></div><div id="usage-list" class="usage-list"></div></div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Registro de equipos que utilizaron las instalaciones</h3><p>Historial de usos finalizados con ingreso y salida registrados.</p></div><button class="primary" type="button" onclick="exportUsageExcel()">Descargar Excel</button></div>
+        <div class="table-wrap"><table><thead><tr><th>EQUIPO</th><th>FECHA</th><th>INSTALACIÓN</th><th>HORARIO RESERVADO</th><th>INGRESO REAL</th><th>SALIDA REAL</th></tr></thead><tbody id="usage-history-table"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="notices">
+      <div class="section-intro"><div><span class="eyebrow">MANTENIMIENTO</span><h2>Novedades de instalaciones</h2><p>Registra daños, limpieza y cierres temporales.</p></div></div>
+      <form id="notice-form" class="panel notice-form">
+        <div class="form-grid">
+          <label>Instalación<select name="facility" required><option>Cancha de fútbol de salón 1</option><option>Cancha de fútbol de salón 2</option><option>Cancha múltiple</option><option>Salón de actividades físicas</option></select></label>
+          <label>Tipo de novedad<select name="type"><option>Mantenimiento</option><option>Daño</option><option>Limpieza</option><option>Cierre por mantenimiento</option><option>Otro</option></select></label>
+        </div>
+        <div class="form-grid"><label>Fecha<input type="date" name="date" required></label><label>Hora de inicio<input type="time" name="start" required></label><label>Hora de fin<input type="time" name="end" required></label></div><label class="full">Descripción<textarea name="description" rows="3" required placeholder="Describe el mantenimiento o incidencia."></textarea></label>
+        <div class="form-actions"><button class="primary" type="submit">Guardar novedad</button></div>
+      </form>
+      <div class="panel"><div class="panel-heading"><div><h3>Historial de mantenimiento y novedades</h3><p>Instalación, fecha, horario y acciones registradas</p></div></div><div id="notice-list" class="notice-list"></div></div>
+    </section>
+    <footer><span class="footer-mark">BA</span> Barrio Activo · Prototipo académico · Información demostrativa</footer>
+  </main>
+  <div id="edit-modal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <div class="modal-heading">
+        <div><span class="eyebrow">ACTUALIZACIÓN</span><h2 id="edit-title">Editar reserva</h2><p>Modifica los datos y guarda los cambios.</p></div>
+        <button type="button" class="modal-close" onclick="closeEditModal()" aria-label="Cerrar">×</button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Solicitante o grupo<input name="person" required></label>
+          <label>Persona de contacto<input name="contact" required></label>
+          <label>Teléfono<input name="phone"></label>
+          <label>Instalación<select name="facility" required><option>Cancha de fútbol de salón 1</option><option>Cancha de fútbol de salón 2</option><option>Cancha múltiple</option><option>Salón de actividades físicas</option></select></label>
+          <label>Fecha<input name="date" type="date" required></label>
+          <label>Hora de inicio<input name="start" type="time" required></label>
+          <label>Hora de finalización<input name="end" type="time" required></label>
+          <label>Comprobante<input name="receipt"></label>
+          <label>Importe pagado (Bs)<input name="amount" type="number" min="0" step="0.50"></label>
+          <label>Estado del pago<select name="paymentStatus"><option>Pendiente</option><option>Verificado</option><option>No presentado</option></select></label>
+        </div>
+        <label class="full">Observaciones<textarea name="notes" rows="2"></textarea></label>
+        <div class="form-actions"><button type="button" class="secondary" onclick="closeEditModal()">Cancelar</button><button type="submit" class="primary">Guardar cambios</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
